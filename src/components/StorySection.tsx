@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
@@ -16,9 +16,16 @@ export const StorySection: React.FC = () => {
           loading="lazy"
           className="w-full h-full object-cover object-left lg:object-center opacity-75 [html[data-theme=cream]_&]:opacity-60"
         />
-        {/* Seamless CSS gradient mask fading into #0D0F14 on the right & vertical edges */}
+        {/* Seamless CSS gradient mask fading into bg-base (stronger veil on mobile where text overlaps left photo) */}
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 lg:hidden"
+          style={{
+            background:
+              'linear-gradient(180deg, rgb(var(--c-base) / 0.78) 0%, rgb(var(--c-base) / 0.9) 45%, rgb(var(--c-base) / 0.96) 100%)',
+          }}
+        />
+        <div
+          className="hidden lg:block absolute inset-0"
           style={{
             background:
               'linear-gradient(90deg, rgb(var(--c-base) / 0.22) 0%, rgb(var(--c-base) / 0.62) 44%, rgb(var(--c-base) / 0.96) 72%, rgb(var(--c-base)) 100%)',

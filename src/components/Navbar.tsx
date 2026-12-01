@@ -71,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           : 'bg-transparent py-5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
         <a href="#hero" aria-label="Elevation Café Home" className="focus:outline-none">
           <ElevationLogo />
         </a>
@@ -103,7 +103,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Right: Order Pill Button with Animated Burgundy Count Badge */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <button
             type="button"
             onClick={toggleTheme}
@@ -120,7 +120,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenCart}
-            className="inline-flex items-center gap-2.5 pl-4 pr-3 py-2 rounded-full glass-card hover:border-ink/25 transition-all text-xs font-medium tracking-wider text-ink"
+            className="inline-flex items-center gap-1.5 sm:gap-2.5 pl-3 pr-2.5 sm:pl-4 sm:pr-3 py-2 rounded-full glass-card hover:border-ink/25 transition-all text-xs font-medium tracking-wider text-ink"
           >
             <ShoppingBag className="w-3.5 h-3.5 text-brass" />
             <span>Order</span>

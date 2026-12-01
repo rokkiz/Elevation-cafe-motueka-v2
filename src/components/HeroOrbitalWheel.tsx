@@ -145,15 +145,15 @@ export const HeroOrbitalWheel: React.FC<HeroOrbitalWheelProps> = ({
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-base pt-20 pb-8"
+      className="relative lg:min-h-screen flex flex-col justify-center overflow-hidden bg-base pt-20 pb-10 lg:pb-8"
     >
       {/* Subtle bottom fade into next section */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-base via-base/40 to-transparent z-30" />
 
       <div className="relative z-20 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-center">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-4 items-center">
           {/* LEFT COLUMN (45% -> 5 of 12 cols) */}
-          <div className="lg:col-span-5 flex flex-col items-start order-2 lg:order-1 z-30">
+          <div className="lg:col-span-5 flex flex-col items-start order-2 lg:order-1 z-30 bg-base lg:bg-transparent pt-2 lg:pt-0">
             {/* Eyebrow */}
             <p className="text-[11px] font-semibold tracking-[0.26em] uppercase text-brass mb-4">
               — VIETNAMESE SPECIALITIES • MOTUEKA
@@ -289,15 +289,18 @@ export const HeroOrbitalWheel: React.FC<HeroOrbitalWheelProps> = ({
             onPan={handlePan}
             onPanEnd={handlePanEnd}
             onWheel={handleWheel}
-            className="lg:col-span-7 relative h-[370px] sm:h-[500px] lg:h-[620px] flex items-center justify-center order-1 lg:order-2 select-none cursor-grab active:cursor-grabbing touch-pan-y"
+            className="lg:col-span-7 relative h-[320px] sm:h-[440px] lg:h-[620px] -mx-4 sm:-mx-6 lg:mx-0 overflow-hidden lg:overflow-visible flex items-center justify-center order-1 lg:order-2 select-none cursor-grab active:cursor-grabbing touch-pan-y"
           >
+            {/* Mobile-only bottom fade so the walnut turntable transitions cleanly into the text section below */}
+            <div className="pointer-events-none lg:hidden absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-base via-base/80 to-transparent z-30" />
+
             {/* Interactive orbital stage that tilts live while dragging */}
             <motion.div
               style={{
                 rotate: dragAngleSpring,
                 transformOrigin: `50% calc(50% + ${ORBIT_RADIUS}px)`,
               }}
-              className="relative w-[260px] h-[260px] sm:w-[350px] sm:h-[350px] lg:w-[410px] lg:h-[410px] -translate-y-4 lg:-translate-y-8 lg:translate-x-8"
+              className="relative w-[240px] h-[240px] sm:w-[340px] sm:h-[340px] lg:w-[410px] lg:h-[410px] -translate-y-2 lg:-translate-y-8 lg:translate-x-8"
             >
               {/* GIANT CIRCULAR DARK WALNUT WOODEN TURNTABLE
                   Mathematically locked to the exact orbital pivot (50%, 50% + ORBIT_RADIUS)

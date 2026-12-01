@@ -10,7 +10,7 @@ export const ElevationLogo: React.FC<ElevationLogoProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`inline-flex items-center gap-3 select-none ${className}`}>
+    <div className={`inline-flex items-center gap-2 sm:gap-3 select-none ${className}`}>
       {/* Elevation burgundy overlapping geometric mountain-peak SVG emblem */}
       <svg
         width={compact ? 34 : 40}
@@ -19,7 +19,7 @@ export const ElevationLogo: React.FC<ElevationLogoProps> = ({
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="shrink-0"
+        className="shrink-0 w-8 h-6 sm:w-10 sm:h-[30px]"
       >
         {/* Secondary overlapping right peak */}
         <path
@@ -56,11 +56,11 @@ export const ElevationLogo: React.FC<ElevationLogoProps> = ({
       </svg>
 
       <div className="flex flex-col leading-none">
-        <span className="font-display font-bold tracking-[0.26em] text-ink text-sm sm:text-base">
+        <span className="font-display font-bold tracking-[0.2em] sm:tracking-[0.26em] text-ink text-xs sm:text-base">
           ELEVATION
         </span>
         {!compact && (
-          <span className="mt-1 text-[8px] sm:text-[9px] tracking-[0.24em] text-muted font-medium uppercase">
+          <span className="mt-1 text-[7px] sm:text-[9px] tracking-[0.14em] sm:tracking-[0.24em] text-muted font-medium uppercase whitespace-nowrap">
             CAFE • RESTAURANT • BAR
           </span>
         )}
