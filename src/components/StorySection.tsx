@@ -11,7 +11,7 @@ export const StorySection: React.FC = () => {
       {/* Full-bleed dark kitchen hearth & steaming broth pot photograph on left/center */}
       <div className="absolute inset-0">
         <img
-          src="/images/kitchen-hearth.jpg"
+          src="./images/kitchen-hearth.jpg"
           alt="Glowing kitchen hearth and steaming broth pot at Elevation Café"
           loading="lazy"
           className="w-full h-full object-cover object-left lg:object-center opacity-75 [html[data-theme=cream]_&]:opacity-60"

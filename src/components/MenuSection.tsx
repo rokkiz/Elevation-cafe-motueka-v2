@@ -62,7 +62,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                   onClick={() => setActiveCategory(cat.id)}
                   className={`relative shrink-0 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${
                     isActive
-                      ? 'text-ink'
+                      ? 'text-[#F7F5F0]'
                       : 'text-muted hover:text-ink bg-ink/[0.03] border border-ink/[0.08]'
                   }`}
                 >

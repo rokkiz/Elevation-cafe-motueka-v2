@@ -8,20 +8,41 @@ interface NavbarProps {
   cartCount: number;
   onOpenCart: () => void;
   onOpenAbout: () => void;
+  onOpenVenue: () => void;
 }
 
-const NAV_LINKS = [
+const NAV_LINKS: Array<{
+  label: string;
+  href: string;
+  modal?: 'about' | 'venue';
+}> = [
   { label: 'Our kitchen', href: '#story' },
   { label: 'Full menu', href: '#menu' },
   { label: 'Reservations', href: '#reservations' },
-  { label: 'About Us', href: '#about', isAbout: true },
+  { label: 'About Us', href: '#about', modal: 'about' },
+  { label: 'Our Venue', href: '#venue', modal: 'venue' },
   { label: 'Visit us', href: '#footer' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart, onOpenAbout }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  cartCount,
+  onOpenCart,
+  onOpenAbout,
+  onOpenVenue,
+}) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [isCream, setIsCream] = useState(() => document.documentElement.getAttribute('data-theme') === 'cream');
+  const [isCream, setIsCream] = useState(
+    () => document.documentElement.getAttribute('data-theme') === 'cream'
+  );
+
+  const handleModalClick = (modal: 'about' | 'venue') => {
+    if (modal === 'about') {
+      onOpenAbout();
+    } else {
+      onOpenVenue();
+    }
+  };
 
   const toggleTheme = () => {
     const next = !isCream;
@@ -58,11 +79,11 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart, onOpenAbo
         {/* Center Smooth-Scroll Links */}
         <nav className="hidden md:flex items-center gap-8">
           {NAV_LINKS.map((link) =>
-            link.isAbout ? (
+            link.modal ? (
               <button
                 key={link.href}
                 type="button"
-                onClick={onOpenAbout}
+                onClick={() => handleModalClick(link.modal!)}
                 className="text-xs font-medium tracking-[0.12em] text-muted hover:text-ink transition-colors relative group"
               >
                 {link.label}
@@ -90,7 +111,11 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart, onOpenAbo
             title={isCream ? 'Dark mode' : 'Light cream mode'}
             className="inline-flex items-center justify-center w-9 h-9 rounded-full glass-card hover:border-ink/25 transition-all text-ink"
           >
-            {isCream ? <Moon className="w-4 h-4 text-brass" /> : <Sun className="w-4 h-4 text-brass" />}
+            {isCream ? (
+              <Moon className="w-4 h-4 text-brass" />
+            ) : (
+              <Sun className="w-4 h-4 text-brass" />
+            )}
           </button>
           <button
             type="button"
@@ -137,13 +162,13 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart, onOpenAbo
           >
             <div className="flex flex-col gap-3">
               {NAV_LINKS.map((link) =>
-                link.isAbout ? (
+                link.modal ? (
                   <button
                     key={link.href}
                     type="button"
                     onClick={() => {
                       setMobileOpen(false);
-                      onOpenAbout();
+                      handleModalClick(link.modal!);
                     }}
                     className="py-2 text-left text-sm font-medium text-ink/90 hover:text-brass border-b border-ink/5"
                   >
@@ -175,5 +200,3 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart, onOpenAbo
     </header>
   );
 };
-
-

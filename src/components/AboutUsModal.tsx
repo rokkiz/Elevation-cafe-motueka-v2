@@ -66,7 +66,7 @@ export const AboutUsModal: React.FC<AboutUsModalProps> = ({ open, onClose }) => 
                 <div className="md:col-span-5 space-y-6">
                   <figure>
                     <img
-                      src="/images/about/group-photo.jpg"
+                      src="./images/about/group-photo.jpg"
                       alt="Chinh, Huy and the Elevation Café team"
                       className="w-full rounded-2xl border border-ink/10"
                     />
@@ -84,7 +84,7 @@ export const AboutUsModal: React.FC<AboutUsModalProps> = ({ open, onClose }) => 
 
                   <figure>
                     <img
-                      src="/images/about/bun-cha.jpg"
+                      src="./images/about/bun-cha.jpg"
                       alt="Bun Cha (Hanoi-style Grilled Pork Noodle)"
                       loading="lazy"
                       className="w-full rounded-2xl border border-ink/10"
@@ -96,7 +96,7 @@ export const AboutUsModal: React.FC<AboutUsModalProps> = ({ open, onClose }) => 
 
                   <figure>
                     <img
-                      src="/images/about/banh-xeo.jpg"
+                      src="./images/about/banh-xeo.jpg"
                       alt="Banh Xeo (Crispy Pan Cake)"
                       loading="lazy"
                       className="w-full rounded-2xl border border-ink/10"

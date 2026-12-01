@@ -10,6 +10,7 @@ import { Footer } from './components/Footer';
 import { DishDetailsModal } from './components/DishDetailsModal';
 import { CartDrawer } from './components/CartDrawer';
 import { AboutUsModal } from './components/AboutUsModal';
+import { OurVenueModal } from './components/OurVenueModal';
 import { AddOnItem, CartItem, DishVariant, MenuItem } from './types/menu';
 
 export const App: React.FC = () => {
@@ -19,6 +20,7 @@ export const App: React.FC = () => {
   >(undefined);
   const [cartOpen, setCartOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [venueOpen, setVenueOpen] = useState(false);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -127,6 +129,7 @@ export const App: React.FC = () => {
         cartCount={totalCartCount}
         onOpenCart={() => setCartOpen(true)}
         onOpenAbout={() => setAboutOpen(true)}
+        onOpenVenue={() => setVenueOpen(true)}
       />
 
       <main>
@@ -162,6 +165,8 @@ export const App: React.FC = () => {
       />
 
       <AboutUsModal open={aboutOpen} onClose={() => setAboutOpen(false)} />
+
+      <OurVenueModal open={venueOpen} onClose={() => setVenueOpen(false)} />
 
       <CartDrawer
         open={cartOpen}

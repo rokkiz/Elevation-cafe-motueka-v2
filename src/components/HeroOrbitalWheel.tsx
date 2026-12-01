@@ -318,7 +318,7 @@ export const HeroOrbitalWheel: React.FC<HeroOrbitalWheelProps> = ({
                   className="absolute inset-0 rounded-full"
                   style={{
                     background:
-                      "url('/images/table-walnut.png') center / contain no-repeat",
+                      "url('./images/table-walnut.png') center / contain no-repeat",
                     filter:
                       'saturate(.82) brightness(.94) drop-shadow(0 7px 3px #38271918) drop-shadow(0 17px 25px #3e35261a)',
                   }}
