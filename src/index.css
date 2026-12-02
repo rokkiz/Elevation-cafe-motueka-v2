@@ -45,7 +45,6 @@
 
   html[data-theme='cream'] body {
     background: radial-gradient(ellipse at 50% 44%, #fffdf7 0, #f5f1e8 76%);
-    background-attachment: fixed;
   }
 
   ::-webkit-scrollbar {
@@ -67,16 +66,22 @@
 @layer utilities {
   .glass-card {
     background: rgb(var(--c-glass) / var(--glass-alpha));
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgb(var(--c-ink) / 0.1);
   }
 
   .glass-card-subtle {
     background: rgb(var(--c-glass) / 0.65);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgb(var(--c-ink) / 0.08);
+  }
+
+  /* Lightweight card surface without expensive per-card backdrop-filter blur */
+  .surface-card {
+    background: rgb(var(--c-panel) / 0.92);
+    border: 1px solid rgb(var(--c-ink) / 0.1);
   }
 
   .no-scrollbar::-webkit-scrollbar {

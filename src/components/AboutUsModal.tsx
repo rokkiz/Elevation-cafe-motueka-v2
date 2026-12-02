@@ -1,13 +1,19 @@
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
+import {
+  MODAL_BACKDROP_TRANSITION,
+  MODAL_PANEL_ANIMATE,
+  MODAL_PANEL_EXIT,
+  MODAL_PANEL_INITIAL,
+} from '../utils/motion';
 
 interface AboutUsModalProps {
   open: boolean;
   onClose: () => void;
 }
 
-export const AboutUsModal: React.FC<AboutUsModalProps> = ({ open, onClose }) => {
+export const AboutUsModal: React.FC<AboutUsModalProps> = React.memo(({ open, onClose }) => {
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -30,22 +36,22 @@ export const AboutUsModal: React.FC<AboutUsModalProps> = ({ open, onClose }) => 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={MODAL_BACKDROP_TRANSITION}
             onClick={onClose}
-            className="absolute inset-0 bg-black/80 backdrop-blur-md"
+            className="absolute inset-0 bg-black/70"
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 14 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-            className="relative z-10 w-full max-w-5xl max-h-[92vh] overflow-y-auto glass-card rounded-3xl shadow-[0_32px_80px_rgba(0,0,0,0.85)]"
+            initial={MODAL_PANEL_INITIAL}
+            animate={MODAL_PANEL_ANIMATE}
+            exit={MODAL_PANEL_EXIT}
+            className="relative z-10 w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-panel border border-ink/12 rounded-3xl shadow-2xl"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close About Us"
-              className="sticky top-4 float-right mr-4 mt-4 z-20 w-9 h-9 rounded-full bg-base/80 hover:bg-ink/15 border border-ink/10 text-ink flex items-center justify-center transition-colors"
+              className="sticky top-4 float-right mr-4 mt-4 z-20 w-9 h-9 rounded-full bg-canvas/80 hover:bg-ink/15 border border-ink/10 text-ink flex items-center justify-center transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -182,4 +188,5 @@ export const AboutUsModal: React.FC<AboutUsModalProps> = ({ open, onClose }) => 
       )}
     </AnimatePresence>
   );
-};
+});
+

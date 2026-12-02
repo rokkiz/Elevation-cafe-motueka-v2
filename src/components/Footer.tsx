@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { ExternalLink, Facebook, Mail } from 'lucide-react';
 import { ElevationLogo } from './ElevationLogo';
 import { RESTAURANT_INFO } from '../data/menuData';
@@ -6,7 +6,7 @@ import { RESTAURANT_INFO } from '../data/menuData';
 const GOOGLE_MAPS_URL =
   'https://www.google.com/maps/search/?api=1&query=218+High+Street,+Motueka,+New+Zealand';
 
-export const Footer: React.FC = () => {
+export const Footer: React.FC = React.memo(() => {
   return (
     <footer
       id="footer"
@@ -80,4 +80,4 @@ export const Footer: React.FC = () => {
       </div>
     </footer>
   );
-};
+});

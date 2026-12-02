@@ -7,7 +7,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        base: 'rgb(var(--c-base) / <alpha-value>)',
+        canvas: 'rgb(var(--c-base) / <alpha-value>)',
         panel: 'rgb(var(--c-panel) / <alpha-value>)',
         footer: 'rgb(var(--c-footer) / <alpha-value>)',
         ink: 'rgb(var(--c-ink) / <alpha-value>)',

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Car, CheckCircle2, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/menuData';
+import { EASE_EDITORIAL, VIEWPORT_ONCE } from '../utils/motion';
 
 const BOOKING_TIME_SLOTS = [
   '8:00 AM',
@@ -30,7 +31,7 @@ const BOOKING_TIME_SLOTS = [
   '8:30 PM (Dinner · WedSat)',
 ];
 
-export const ReservationsSection: React.FC = () => {
+export const ReservationsSection: React.FC = React.memo(() => {
   const [name, setName] = useState('');
   const [date, setDate] = useState('');
   const [guests, setGuests] = useState('2 Guests');
@@ -55,16 +56,16 @@ export const ReservationsSection: React.FC = () => {
   return (
     <section
       id="reservations"
-      className="relative py-20 lg:py-28 bg-base border-t border-ink/[0.06]"
+      className="relative py-20 lg:py-28 bg-canvas border-t border-ink/[0.06]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* LEFT COLUMN: Opening Hours, Contact Details & Burgundy Parking Callout */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55 }}
+            viewport={VIEWPORT_ONCE}
+            transition={{ duration: 0.5, ease: EASE_EDITORIAL }}
             className="lg:col-span-6 space-y-6"
           >
             <div>
@@ -140,11 +141,11 @@ export const ReservationsSection: React.FC = () => {
 
           {/* RIGHT COLUMN: Inline Booking Form */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55, delay: 0.08 }}
-            className="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-8"
+            viewport={VIEWPORT_ONCE}
+            transition={{ duration: 0.5, delay: 0.06, ease: EASE_EDITORIAL }}
+            className="lg:col-span-6 surface-card rounded-3xl p-6 sm:p-8 shadow-sm"
           >
             <AnimatePresence mode="wait">
               {confirmed ? (
@@ -283,7 +284,7 @@ export const ReservationsSection: React.FC = () => {
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-full bg-[#9E1F1E] hover:bg-[#B82927] text-sm font-semibold text-[#F7F5F0] shadow-[0_0_28px_rgba(158,31,30,0.4)] hover:shadow-[0_0_36px_rgba(184,41,39,0.55)] transition-all"
+                    className="w-full py-3.5 rounded-full bg-[#9E1F1E] hover:bg-[#B82927] text-sm font-semibold text-[#F7F5F0] shadow-[0_0_28px_rgba(158,31,30,0.4)] hover:shadow-[0_0_36px_rgba(184,41,39,0.55)] transition-[background-color,box-shadow] duration-200"
                   >
                     Request a table
                   </button>
@@ -295,4 +296,5 @@ export const ReservationsSection: React.FC = () => {
       </div>
     </section>
   );
-};
+});
+

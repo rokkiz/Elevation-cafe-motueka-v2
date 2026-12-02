@@ -83,7 +83,7 @@ export const HERO_VIETNAMESE_DISHES: MenuItem[] = [
     description:
       'Traditional slow-cooked broth with rice noodles, herbs & fresh garnishes.',
     ingredients: ['Slow-cooked broth', 'Rice noodles', 'Thai basil', 'Star anise', 'Fresh lime'],
-    image: './images/dishes/pho.jpg',
+    image: './images/dishes/pho.webp',
     imageScale: 1.3,
     isHeroFeatured: true,
     garnishes: [
@@ -103,7 +103,7 @@ export const HERO_VIETNAMESE_DISHES: MenuItem[] = [
     description:
       'Golden crispy spring rolls filled with pork, vegetables, vermicelli & mushroom.',
     ingredients: ['Savoury pork', 'Wood-ear mushroom', 'Vermicelli', 'Fresh mint', 'Sweet chili'],
-    image: './images/dishes/spring-rolls-clean.png',
+    image: './images/dishes/spring-rolls-clean.webp',
     transparentCutout: true,
     isHeroFeatured: true,
     garnishes: [
@@ -123,7 +123,7 @@ export const HERO_VIETNAMESE_DISHES: MenuItem[] = [
     description:
       'Grilled pork patties, crispy spring rolls, fresh herbs, rice noodles & fish sauce.',
     ingredients: ['Grilled pork', 'Crispy rolls', 'Rice vermicelli', 'Perilla herbs', 'Nước chấm'],
-    image: './images/dishes/bun-cha-clean.png',
+    image: './images/dishes/bun-cha-clean.webp',
     transparentCutout: true,
     isHeroFeatured: true,
     garnishes: [
@@ -143,7 +143,7 @@ export const HERO_VIETNAMESE_DISHES: MenuItem[] = [
     description:
       'Vietnamese savoury crispy pancake with pork, prawn, herbs & house-made sauce.',
     ingredients: ['Turmeric crepe', 'Prawn & pork', 'Bean sprouts', 'Vietnamese mint', 'House sauce'],
-    image: './images/dishes/banh-xeo-clean.png',
+    image: './images/dishes/banh-xeo-clean.webp',
     transparentCutout: true,
     imageScale: 1.38,
     isHeroFeatured: true,
@@ -168,7 +168,7 @@ export const HERO_VIETNAMESE_DISHES: MenuItem[] = [
     description:
       'Wok-tossed fragrant fried rice with crisp seasonal vegetables and house aromatics.',
     ingredients: ['Wok-tossed rice', 'Seasonal greens', 'Crispy shallots', 'Scallions', 'Fresh lime'],
-    image: './images/dishes/stir-fried-rice.jpg',
+    image: './images/dishes/stir-fried-rice.webp',
     isHeroFeatured: true,
     garnishes: [
       { id: 'fr-g1', label: 'Scallions', type: 'scallion', x: -10, y: 16, rotate: -20, scale: 1.06, delay: 0.08, floatAmp: 8, floatDuration: 4.7 },
@@ -187,7 +187,7 @@ export const HERO_VIETNAMESE_DISHES: MenuItem[] = [
     description:
       'Tender chicken over steamed rice with fresh salad, teriyaki sauce & mayonnaise.',
     ingredients: ['Chicken tenderloin', 'Steamed jasmine rice', 'Teriyaki glaze', 'Creamy mayo', 'Crisp salad'],
-    image: './images/dishes/chicken-tenderloin-clean.png',
+    image: './images/dishes/chicken-tenderloin-clean.webp',
     transparentCutout: true,
     imageScale: 0.95,
     isHeroFeatured: true,
@@ -208,7 +208,7 @@ export const HERO_VIETNAMESE_DISHES: MenuItem[] = [
     description:
       'Stir-fried lemongrass beef, onion, fresh salad & house-made sauce over steamed rice.',
     ingredients: ['Lemongrass beef', 'Caramelized onion', 'Roasted peanuts', 'Steamed rice', 'Fresh salad'],
-    image: './images/dishes/lemongrass-beef-bowl.jpg',
+    image: './images/dishes/lemongrass-beef-bowl.webp',
     isHeroFeatured: true,
     garnishes: [
       { id: 'lb-g1', label: 'Lemongrass', type: 'lemongrass', x: -11, y: 14, rotate: -25, scale: 1.08, delay: 0.08, floatAmp: 8, floatDuration: 4.9 },
@@ -229,7 +229,7 @@ export const HERO_VIETNAMESE_DISHES: MenuItem[] = [
     description:
       'Crisp baguette with pate, pork sausage, house-made aioli and sauce, carrot & radish pickles, and coriander.',
     ingredients: ['Crisp baguette', 'House pâté & aioli', 'Pork sausage', 'Carrot & daikon', 'Coriander'],
-    image: './images/dishes/banh-my-clean.png',
+    image: './images/dishes/banh-my-clean.webp',
     transparentCutout: true,
     imageScale: 1.17,
     isHeroFeatured: true,

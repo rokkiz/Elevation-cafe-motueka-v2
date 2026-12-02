@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   CheckCircle2,
@@ -12,6 +12,13 @@ import {
 } from 'lucide-react';
 import { CartItem } from '../types/menu';
 import { formatNZD } from '../utils/format';
+import {
+  EASE_EDITORIAL,
+  MODAL_BACKDROP_TRANSITION,
+  MODAL_PANEL_ANIMATE,
+  MODAL_PANEL_EXIT,
+  MODAL_PANEL_INITIAL,
+} from '../utils/motion';
 import { CircularDishImage } from './CircularDishImage';
 
 interface CartDrawerProps {
@@ -23,7 +30,7 @@ interface CartDrawerProps {
   onClearCart: () => void;
 }
 
-export const CartDrawer: React.FC<CartDrawerProps> = ({
+export const CartDrawer: React.FC<CartDrawerProps> = React.memo(({
   open,
   items,
   onClose,
@@ -68,22 +75,22 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           aria-modal="true"
           aria-label="Your order"
         >
-          {/* Blurred Backdrop */}
+          {/* Solid Dimmed Backdrop — zero full-screen blur cost */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={MODAL_BACKDROP_TRANSITION}
             onClick={handleClose}
-            className="absolute inset-0 bg-black/75 backdrop-blur-md"
+            className="absolute inset-0 bg-black/70"
           />
 
           {/* Centered Order Modal Card */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 18 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 14 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-            className="relative z-10 w-full max-w-lg max-h-[88vh] glass-card rounded-3xl flex flex-col overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,0.85)]"
+            initial={MODAL_PANEL_INITIAL}
+            animate={MODAL_PANEL_ANIMATE}
+            exit={MODAL_PANEL_EXIT}
+            className="relative z-10 w-full max-w-lg max-h-[88vh] bg-panel border border-ink/12 rounded-3xl flex flex-col overflow-hidden shadow-2xl"
           >
             {/* Header */}
             <div className="px-6 py-5 border-b border-ink/10 flex items-center justify-between">
@@ -102,13 +109,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
             {/* Body */}
             <div className="flex-1 overflow-y-auto px-6 py-5">
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 {orderConfirmed ? (
                   <motion.div
                     key="confirmed"
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: EASE_EDITORIAL } }}
+                    exit={{ opacity: 0, y: -8, transition: { duration: 0.12 } }}
                     className="py-8 text-center"
                   >
                     <div className="mx-auto mb-5 px-5 py-3.5 rounded-2xl bg-brass/12 border border-brass/35 inline-flex items-center gap-2.5 text-sm font-medium text-ink">
@@ -160,10 +167,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       {items.map((item) => (
                         <motion.div
                           key={item.cartKey}
-                          layout
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, x: 24 }}
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0, x: 16 }}
+                          transition={{ duration: 0.14, ease: EASE_EDITORIAL }}
                           className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-ink/[0.03] border border-ink/[0.08]"
                         >
                           {/* Circular Thumbnail */}
@@ -241,7 +248,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
             {/* Footer */}
             {!orderConfirmed && items.length > 0 && (
-              <div className="px-6 py-5 border-t border-ink/10 bg-base/85">
+              <div className="px-6 py-5 border-t border-ink/10 bg-canvas/85">
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="text-sm text-muted">Total</span>
                   <span className="font-serif text-2xl font-semibold text-ink tabular-nums">
@@ -255,7 +262,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <button
                   type="button"
                   onClick={handlePlaceOrder}
-                  className="w-full py-3.5 px-5 rounded-full bg-[#9E1F1E] hover:bg-[#B82927] text-sm font-semibold text-[#F7F5F0] shadow-[0_0_28px_rgba(158,31,30,0.4)] transition-all inline-flex items-center justify-center gap-1.5"
+                  className="w-full py-3.5 px-5 rounded-full bg-[#9E1F1E] hover:bg-[#B82927] text-sm font-semibold text-[#F7F5F0] shadow-[0_0_28px_rgba(158,31,30,0.4)] transition-colors duration-200 inline-flex items-center justify-center gap-1.5"
                 >
                   <span>Place pickup order</span>
                   <ChevronRight className="w-4 h-4" />
@@ -267,4 +274,5 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       )}
     </AnimatePresence>
   );
-};
+});
+

@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Moon, ShoppingBag, Sun, X } from 'lucide-react';
 import { ElevationLogo } from './ElevationLogo';
@@ -65,10 +65,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 inset-x-0 z-50 py-4 transition-[background-color,border-color,box-shadow] duration-300 border-b ${
         scrolled
-          ? 'bg-base/80 backdrop-blur-xl border-b border-ink/[0.08] py-3.5 shadow-[0_12px_32px_rgba(0,0,0,0.4)]'
-          : 'bg-transparent py-5'
+          ? 'bg-canvas/85 backdrop-blur-lg border-ink/[0.08] shadow-[0_12px_32px_rgba(0,0,0,0.32)]'
+          : 'bg-transparent border-transparent shadow-none'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
@@ -87,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="text-xs font-medium tracking-[0.12em] text-muted hover:text-ink transition-colors relative group"
               >
                 {link.label}
-                <span className="absolute -bottom-1.5 left-0 w-0 h-[1.5px] bg-[#9E1F1E] transition-all duration-300 group-hover:w-full" />
+                <span className="absolute -bottom-1.5 left-0 w-full h-[1.5px] bg-[#9E1F1E] scale-x-0 origin-left transition-transform duration-300 ease-out group-hover:scale-x-100" />
               </button>
             ) : (
               <a
@@ -96,7 +96,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="text-xs font-medium tracking-[0.12em] text-muted hover:text-ink transition-colors relative group"
               >
                 {link.label}
-                <span className="absolute -bottom-1.5 left-0 w-0 h-[1.5px] bg-[#9E1F1E] transition-all duration-300 group-hover:w-full" />
+                <span className="absolute -bottom-1.5 left-0 w-full h-[1.5px] bg-[#9E1F1E] scale-x-0 origin-left transition-transform duration-300 ease-out group-hover:scale-x-100" />
               </a>
             )
           )}
@@ -109,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={toggleTheme}
             aria-label={isCream ? 'Switch to dark mode' : 'Switch to light cream mode'}
             title={isCream ? 'Dark mode' : 'Light cream mode'}
-            className="inline-flex items-center justify-center w-9 h-9 rounded-full glass-card hover:border-ink/25 transition-all text-ink"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-full glass-card hover:border-ink/25 transition-colors duration-200 text-ink"
           >
             {isCream ? (
               <Moon className="w-4 h-4 text-brass" />
@@ -120,7 +120,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenCart}
-            className="inline-flex items-center gap-1.5 sm:gap-2.5 pl-3 pr-2.5 sm:pl-4 sm:pr-3 py-2 rounded-full glass-card hover:border-ink/25 transition-all text-xs font-medium tracking-wider text-ink"
+            className="inline-flex items-center gap-1.5 sm:gap-2.5 pl-3 pr-2.5 sm:pl-4 sm:pr-3 py-2 rounded-full glass-card hover:border-ink/25 transition-colors duration-200 text-xs font-medium tracking-wider text-ink"
           >
             <ShoppingBag className="w-3.5 h-3.5 text-brass" />
             <span>Order</span>
@@ -200,3 +200,4 @@ export const Navbar: React.FC<NavbarProps> = ({
     </header>
   );
 };
+
