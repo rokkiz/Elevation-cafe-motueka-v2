@@ -58,7 +58,7 @@ export const ReservationsSection: React.FC = React.memo(() => {
       id="reservations"
       className="relative py-20 lg:py-28 bg-canvas border-t border-ink/[0.06]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* LEFT COLUMN: Opening Hours, Contact Details & Burgundy Parking Callout */}
           <motion.div

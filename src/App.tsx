@@ -12,6 +12,43 @@ import { CartDrawer } from './components/CartDrawer';
 import { AboutUsModal } from './components/AboutUsModal';
 import { OurVenueModal } from './components/OurVenueModal';
 import { AddOnItem, CartItem, DishVariant, MenuItem } from './types/menu';
+import { CoverFlowCarousel, CarouselItem } from '@/components/ui/3-d-coverflow-carousel';
+import { ALL_DAY_MENU_ITEMS } from './data/menuData';
+
+const SIGNATURE_CAROUSEL_SPECS = [
+  { id: 'pho-noodle-soup', tag: '#VietnameseSignature', titleLine1: 'PHỞ', titleLine2: '– NOODLE SOUP' },
+  { id: 'lemongrass-beef-rice-bowl', tag: '#WokAromatics', titleLine1: 'LEMONGRASS BEEF', titleLine2: '– RICE BOWL' },
+  { id: 'stir-fried-rice', tag: '#HouseFavourite', titleLine1: 'STIR-FRIED RICE', titleLine2: '– WOK TOSSED' },
+  { id: 'big-breakfast', tag: '#MostLoved', titleLine1: 'BIG BREAKFAST', titleLine2: '– ALL-DAY BRUNCH' },
+  { id: 'kiwi-burger', tag: '#GourmetGrill', titleLine1: 'KIWI BURGER', titleLine2: '– WITH GOLDEN FRIES' },
+  { id: 'fish-and-chips', tag: '#TasmanBay', titleLine1: 'FISH & CHIPS', titleLine2: '– FRESH FROM THE SEA' },
+  { id: 'meat-lovers-pizza', tag: '#StoneBaked', titleLine1: 'MEAT LOVERS', titleLine2: '– ARTISAN PIZZA' },
+] as const;
+
+const dishById = new Map(ALL_DAY_MENU_ITEMS.map((d) => [d.id, d]));
+
+const SIGNATURE_CAROUSEL_ITEMS: CarouselItem[] = SIGNATURE_CAROUSEL_SPECS.flatMap((spec) => {
+  const dish = dishById.get(spec.id);
+  if (!dish?.image) return [];
+  return [
+    {
+      tag: spec.tag,
+      titleLine1: spec.titleLine1,
+      titleLine2: spec.titleLine2,
+      desc: dish.description,
+      img: dish.image,
+      ctaText: 'View Dish',
+      ctaUrl: '#menu',
+    },
+  ];
+});
+
+const carouselDishByTitle = new Map<string, MenuItem>(
+  SIGNATURE_CAROUSEL_SPECS.flatMap((spec) => {
+    const dish = dishById.get(spec.id);
+    return dish ? [[spec.titleLine1, dish]] : [];
+  })
+);
 
 export const App: React.FC = () => {
   const [modalDish, setModalDish] = useState<MenuItem | null>(null);
@@ -146,6 +183,16 @@ export const App: React.FC = () => {
   );
   const handleCloseDishDetails = useCallback(() => setModalDish(null), []);
 
+  const handleCarouselCtaClick = useCallback(
+    (item: CarouselItem) => {
+      const dish = carouselDishByTitle.get(item.titleLine1);
+      if (dish) {
+        handleOpenDishDetails(dish, dish.variants?.[0]);
+      }
+    },
+    [handleOpenDishDetails]
+  );
+
   const totalCartCount = cartItems.reduce((sum, i) => sum + i.quantity, 0);
 
   return (
@@ -165,6 +212,12 @@ export const App: React.FC = () => {
         />
 
         <StorySection />
+
+        <CoverFlowCarousel
+          items={SIGNATURE_CAROUSEL_ITEMS}
+          sectionLabel="SIGNATURE BEST SELLERS"
+          onCtaClick={handleCarouselCtaClick}
+        />
 
         <MenuSection
           onOpenDetails={handleOpenDishDetails}

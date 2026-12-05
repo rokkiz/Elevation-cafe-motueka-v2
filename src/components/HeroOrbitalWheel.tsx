@@ -35,12 +35,12 @@ function getSignedOffset(index: number, activeIndex: number, total: number): num
 
 /**
  * True polar orbital turntable geometry:
- * - Pivot is centered below the active dish at (50%, 50% + ORBIT_RADIUS).
+ * - Pivot is centered below the active dish at (50%, 50% + ORBIT_RADIUS_REM).
  * - All 8 dishes are placed evenly at 45deg increments (360 / 8) around the orbital ring.
  * - Rotating the single orbital stage by (-virtualIndex * STEP_DEG) moves every dish
  *   along a mathematically true circular arc with unified drag + spring momentum.
  */
-const ORBIT_RADIUS = 455;
+const ORBIT_RADIUS_REM = 28.5;
 const STEP_DEG = 360 / HERO_VIETNAMESE_DISHES.length; // 45deg for 8 dishes
 
 export const HeroOrbitalWheel: React.FC<HeroOrbitalWheelProps> = React.memo(({
@@ -154,12 +154,12 @@ export const HeroOrbitalWheel: React.FC<HeroOrbitalWheelProps> = React.memo(({
   return (
     <section
       id="hero"
-      className="relative lg:min-h-screen flex flex-col justify-center overflow-hidden bg-canvas pt-20 pb-10 lg:pb-8"
+      className="relative lg:min-h-[min(100vh,58rem)] flex flex-col justify-center overflow-hidden bg-canvas pt-20 pb-10 lg:pb-8"
     >
       {/* Subtle bottom fade into next section */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-canvas via-canvas/40 to-transparent z-30" />
 
-      <div className="relative z-20 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-center">
+      <div className="relative z-20 site-container flex-1 flex flex-col justify-center">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-4 items-center">
           {/* LEFT COLUMN (45% -> 5 of 12 cols) */}
           <div className="lg:col-span-5 flex flex-col items-start order-2 lg:order-1 z-30 bg-canvas lg:bg-transparent pt-2 lg:pt-0">
@@ -307,7 +307,7 @@ export const HeroOrbitalWheel: React.FC<HeroOrbitalWheelProps> = React.memo(({
             onPan={handlePan}
             onPanEnd={handlePanEnd}
             onWheel={handleWheel}
-            className="lg:col-span-7 relative h-[320px] sm:h-[440px] lg:h-[620px] -mx-4 sm:-mx-6 lg:mx-0 overflow-hidden lg:overflow-visible flex items-center justify-center order-1 lg:order-2 select-none cursor-grab active:cursor-grabbing touch-pan-y"
+            className="lg:col-span-7 relative h-[20rem] sm:h-[27.5rem] lg:h-[38.75rem] -mx-4 sm:-mx-6 lg:mx-0 overflow-hidden lg:overflow-visible flex items-center justify-center order-1 lg:order-2 select-none cursor-grab active:cursor-grabbing touch-pan-y"
           >
             {/* Mobile-only bottom fade so the walnut turntable transitions cleanly into the text section below */}
             <div className="pointer-events-none lg:hidden absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-canvas via-canvas/80 to-transparent z-30" />
@@ -316,9 +316,9 @@ export const HeroOrbitalWheel: React.FC<HeroOrbitalWheelProps> = React.memo(({
             <motion.div
               style={{
                 rotate: wheelAngle,
-                transformOrigin: `50% calc(50% + ${ORBIT_RADIUS}px)`,
+                transformOrigin: `50% calc(50% + ${ORBIT_RADIUS_REM}rem)`,
               }}
-              className="relative w-[240px] h-[240px] sm:w-[340px] sm:h-[340px] lg:w-[410px] lg:h-[410px] -translate-y-2 lg:-translate-y-8 lg:translate-x-8 will-change-transform"
+              className="relative w-[15rem] h-[15rem] sm:w-[21.25rem] sm:h-[21.25rem] lg:w-[25.75rem] lg:h-[25.75rem] -translate-y-2 lg:-translate-y-8 lg:translate-x-8 will-change-transform"
             >
               {/* GIANT CIRCULAR DARK WALNUT WOODEN TURNTABLE
                   Uses cached box-shadow instead of expensive per-frame CSS filter drop-shadows */}
@@ -326,9 +326,9 @@ export const HeroOrbitalWheel: React.FC<HeroOrbitalWheelProps> = React.memo(({
                 aria-hidden="true"
                 style={{
                   left: '50%',
-                  top: `calc(50% + ${ORBIT_RADIUS}px)`,
-                  width: `${(ORBIT_RADIUS + 180) * 2 * 0.88}px`,
-                  height: `${(ORBIT_RADIUS + 180) * 2 * 0.88}px`,
+                  top: `calc(50% + ${ORBIT_RADIUS_REM}rem)`,
+                  width: `${(ORBIT_RADIUS_REM + 11.25) * 2 * 0.88}rem`,
+                  height: `${(ORBIT_RADIUS_REM + 11.25) * 2 * 0.88}rem`,
                   transform: 'translate(-50%, -50%)',
                   boxShadow:
                     '0 18px 40px rgba(38, 28, 18, 0.22), 0 6px 14px rgba(38, 28, 18, 0.14)',
@@ -362,7 +362,7 @@ export const HeroOrbitalWheel: React.FC<HeroOrbitalWheelProps> = React.memo(({
                     key={dish.id}
                     style={{
                       transform: `rotate(${slotDeg}deg)`,
-                      transformOrigin: `50% calc(50% + ${ORBIT_RADIUS}px)`,
+                      transformOrigin: `50% calc(50% + ${ORBIT_RADIUS_REM}rem)`,
                       zIndex,
                     }}
                     className={`absolute inset-0 ${

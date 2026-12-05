@@ -71,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           : 'bg-transparent border-transparent shadow-none'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
+      <div className="site-container flex items-center justify-between gap-2 sm:gap-4">
         <a href="#hero" aria-label="Elevation Café Home" className="focus:outline-none">
           <ElevationLogo />
         </a>

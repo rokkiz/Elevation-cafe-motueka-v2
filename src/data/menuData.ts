@@ -257,6 +257,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     note: 'Optional upgrade: Scrambled eggs +$2',
     choices: ['Beef Sausage', 'Spicy Chorizo'],
     upgrade: { label: 'Upgrade to Scrambled Eggs', price: 2 },
+    image: './images/dishes/big-breakfast.webp',
   },
   {
     id: 'eggs-benedict',
@@ -267,6 +268,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     description:
       'Choice of Bacon or Mushroom. Poached free-range eggs, spinach, hollandaise, English muffin or house-made toast.',
     choices: ['Bacon', 'Mushroom'],
+    image: './images/dishes/eggs-benedict.webp',
   },
   {
     id: 'waffles',
@@ -274,6 +276,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     category: 'most-loved',
     price: 25,
     description: 'Bacon, seasonal fruits, maple syrup & Chantilly cream.',
+    image: './images/dishes/waffles.webp',
   },
   {
     id: 'eggs-and-bacon',
@@ -283,6 +286,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     dietary: ['GF Available'],
     description: 'Two eggs cooked your way, crispy bacon & house-made toast.',
     choices: ['Poached', 'Fried', 'Scrambled'],
+    image: './images/dishes/eggs-and-bacon.webp',
   },
   {
     id: 'eggs-on-toast',
@@ -292,6 +296,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     dietary: ['GF Available'],
     description: 'Two eggs cooked your way on house-made toast.',
     choices: ['Poached', 'Fried', 'Scrambled'],
+    image: './images/dishes/eggs-on-toast.webp',
   },
   {
     id: 'muesli',
@@ -299,6 +304,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     category: 'most-loved',
     price: 16,
     description: 'Grains, nuts, yoghurt, milk & seasonal fruits.',
+    image: './images/dishes/muesli.webp',
   },
   {
     id: 'smashed-avocado',
@@ -307,6 +313,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     price: 20,
     dietary: ['GF & DF Available'],
     description: 'Creamy avocado & feta on house-made toast.',
+    image: './images/dishes/smashed-avocado.webp',
   },
   {
     id: 'toasted-sandwich',
@@ -316,6 +323,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     dietary: ['GF & DF Available'],
     description:
       'Choose any 3 fillings: Egg, Ham, Cheese, Tomato, Onion, Pineapple, Mushroom.',
+    image: './images/dishes/toasted-sandwich.webp',
   },
 
   // Burgers & Toasties
@@ -326,6 +334,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     price: 25,
     description:
       'Beef patty, bacon, fried egg, cheese, lettuce, tomato, BBQ sauce, red onion & fries.',
+    image: './images/dishes/kiwi-burger.webp',
   },
   {
     id: 'chicken-bacon-burger',
@@ -334,6 +343,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     price: 25,
     description:
       'Fried chicken, bacon, cheese, lettuce, tomato, cranberry-tomato sauce & fries.',
+    image: './images/dishes/chicken-bacon-burger.webp',
   },
   {
     id: 'belt-toasty',
@@ -341,6 +351,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     category: 'burgers-toasties',
     price: 23,
     description: 'Bacon, egg, lettuce & tomato on toasted bread with fries.',
+    image: './images/dishes/belt-toasty.webp',
   },
   {
     id: 'smoked-chicken-bacon-toasty',
@@ -349,6 +360,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     price: 23,
     description:
       'Smoked chicken, crispy bacon, cheese, red onion, cranberry sauce & fries.',
+    image: './images/dishes/smoked-chicken-bacon-toasty.webp',
   },
 
   // Fresh From The Sea
@@ -360,6 +372,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     description:
       'Beer-battered or pan-fried fish of the day, salad, fries & tartare sauce.',
     choices: ['Beer-Battered', 'Pan-Fried'],
+    image: './images/dishes/fish-and-chips.webp',
   },
   {
     id: 'fish-tacos',
@@ -369,6 +382,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     description:
       'Two fish tacos with fresh salad, sweet chilli drizzle or tartare sauce.',
     choices: ['Sweet Chilli Drizzle', 'Tartare Sauce'],
+    image: './images/dishes/fish-tacos.webp',
   },
 
   // Fresh Salads
@@ -378,6 +392,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     category: 'fresh-salads',
     price: 24,
     description: 'Pan-fried prawns, fresh greens, citrus & tangy house dressing.',
+    image: './images/dishes/prawn-citrus-salad.webp',
   },
   {
     id: 'chicken-bacon-salad',
@@ -385,6 +400,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     category: 'fresh-salads',
     price: 22,
     description: 'Smoked chicken, bacon, toasted nuts & seasonal greens.',
+    image: './images/dishes/chicken-bacon-salad.webp',
   },
   {
     id: 'rainbow-salad',
@@ -392,6 +408,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     category: 'fresh-salads',
     price: 22,
     description: 'Colourful seasonal vegetables, feta & house dressing.',
+    image: './images/dishes/rainbow-salad.webp',
   },
 
   // All-Type Pizzas
@@ -402,6 +419,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     price: 24.5,
     description:
       'Ham, chorizo, salami, bacon, mushroom, red onion & BBQ sauce.',
+    image: './images/dishes/meat-lovers-pizza.webp',
   },
   {
     id: 'chicken-bacon-brie-pizza',
@@ -410,6 +428,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     price: 24.5,
     description:
       'Smoked chicken, bacon, brie, red onion & cranberry sauce.',
+    image: './images/dishes/chicken-bacon-brie-pizza.webp',
   },
   {
     id: 'hawaiian-pizza',
@@ -417,6 +436,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     category: 'pizzas',
     price: 20,
     description: 'Ham, pineapple, mozzarella & sweet chilli.',
+    image: './images/dishes/hawaiian-pizza.webp',
   },
   {
     id: 'garlic-parmesan-pizza',
@@ -424,6 +444,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     category: 'pizzas',
     price: 17,
     description: 'Garlic butter, mozzarella & parmesan.',
+    image: './images/dishes/garlic-parmesan-pizza.webp',
   },
   {
     id: 'vegan-pizza',
@@ -432,6 +453,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     price: 23,
     dietary: ['Vegan'],
     description: 'Seasonal vegetables, mushrooms & sweet chilli.',
+    image: './images/dishes/vegan-pizza.webp',
   },
 
   // Sharing Plates
@@ -441,6 +463,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     category: 'sharing-plates',
     price: 13,
     description: 'Six crispy seasoned chicken nibbles served piping hot.',
+    image: './images/dishes/chicken-nibbles.webp',
   },
   {
     id: 'fries',
@@ -451,6 +474,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
       { label: 'Large', price: 10 },
     ],
     description: 'Golden crisp shoestring fries seasoned with sea salt.',
+    image: './images/dishes/fries.webp',
   },
   {
     id: 'loaded-fries',
@@ -458,6 +482,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     category: 'sharing-plates',
     price: 16.5,
     description: 'Bacon, cheese, sour cream & sweet chilli.',
+    image: './images/dishes/loaded-fries.webp',
   },
   {
     id: 'wedges',
@@ -465,6 +490,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     category: 'sharing-plates',
     price: 12,
     description: 'Sweet chilli & sour cream.',
+    image: './images/dishes/wedges.webp',
   },
   {
     id: 'loaded-wedges',
@@ -472,6 +498,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     category: 'sharing-plates',
     price: 18.5,
     description: 'Bacon, cheese, sour cream & sweet chilli.',
+    image: './images/dishes/loaded-wedges.webp',
   },
 
   // Kids Menu
@@ -481,6 +508,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     category: 'kids-menu',
     price: 13,
     description: 'With house-made toast.',
+    image: './images/dishes/kids-scrambled-eggs.webp',
   },
   {
     id: 'kids-waffle',
@@ -488,6 +516,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     category: 'kids-menu',
     price: 15,
     description: 'Banana, berries, maple syrup & Chantilly cream.',
+    image: './images/dishes/kids-waffle.webp',
   },
   {
     id: 'kids-chicken-nuggets',
@@ -495,6 +524,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     category: 'kids-menu',
     price: 13,
     description: 'Served with fries.',
+    image: './images/dishes/kids-chicken-nuggets.webp',
   },
   {
     id: 'junior-bacon-egg',
@@ -502,6 +532,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     category: 'kids-menu',
     price: 13,
     description: 'Bacon, fried egg & toast.',
+    image: './images/dishes/junior-bacon-egg.webp',
   },
   {
     id: 'kids-wedges',
@@ -509,6 +540,7 @@ export const ALL_DAY_MENU_ITEMS: MenuItem[] = [
     category: 'kids-menu',
     price: 13,
     description: 'With melted cheese.',
+    image: './images/dishes/kids-wedges.webp',
   },
 ];
 

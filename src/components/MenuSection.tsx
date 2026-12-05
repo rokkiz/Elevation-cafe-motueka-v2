@@ -34,7 +34,7 @@ export const MenuSection: React.FC<MenuSectionProps> = React.memo(({
       id="menu"
       className="relative py-20 lg:py-28 bg-canvas border-t border-ink/[0.06]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         {/* Header Row: Left serif heading, right muted helper */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}

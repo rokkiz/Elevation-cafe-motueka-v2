@@ -38,7 +38,7 @@ export const StorySection: React.FC = React.memo(() => {
       </div>
 
       {/* Right-aligned editorial story copy */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+      <div className="relative z-10 site-container py-24 lg:py-32">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
